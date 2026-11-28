@@ -1,0 +1,138 @@
+.static-page-container {
+  min-height: 80vh;
+  background-color: #f7f9fb;
+  padding: 40px 15px 80px 15px;
+}
+
+.static-content-card {
+  max-width: 960px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  padding: 36px 40px;
+  border: 1px solid #eef2f6;
+}
+
+.static-page-header {
+  border-bottom: 2px solid #e2e8f0;
+  padding-bottom: 16px;
+  margin-bottom: 28px;
+}
+
+.static-page-header h1 {
+  font-size: 26px;
+  color: #003580;
+  margin: 0 0 8px 0;
+}
+
+.static-page-header p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* 1. Giao diện Liên hệ CSKH */
+.support-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 36px;
+}
+
+.support-form-group {
+  margin-bottom: 16px;
+}
+
+.support-form-group label {
+  display: block;
+  font-weight: 600;
+  font-size: 13.5px;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.support-form-group input,
+.support-form-group textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.support-form-group input:focus,
+.support-form-group textarea:focus {
+  border-color: #006ce4;
+}
+
+.support-submit-btn {
+  width: 100%;
+  background-color: #006ce4;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.support-submit-btn:hover {
+  background-color: #0053b3;
+}
+
+.faq-box {
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 22px;
+  border: 1px solid #e2e8f0;
+}
+
+.faq-item {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.faq-q {
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.faq-a {
+  color: #64748b;
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+/* 2. Giao diện Điều khoản & Về GoCheap */
+.article-section h3 {
+  color: #003580;
+  margin-top: 24px;
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+.article-section p {
+  color: #475569;
+  line-height: 1.6;
+  font-size: 14.5px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 768px) {
+  .support-layout {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,591 @@
+/* Khoảng spacer đẩy nội dung xuống dưới */
+.results-page-spacer {
+  height: 50px;
+  width: 100%;
+  clear: both;
+}
+
+/* Layout trang tìm kiếm */
+.search-results-layout {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 10px 15px 40px 15px;
+  position: relative;
+  z-index: 1;
+}
+
+.results-content-wrapper {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* ==================== CỘT TRÁI: SIDEBAR BỘ LỌC ==================== */
+.filters-sidebar {
+  width: 280px;
+  flex-shrink: 0;
+}
+
+.map-box {
+  background-color: #f5f5f5;
+  border: 1px solid #e7e7e7;
+  border-radius: 8px;
+  height: 170px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.map-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: contrast(1.05);
+}
+
+.map-btn {
+  background-color: #006ce4;
+  color: #ffffff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 0.2s;
+}
+
+.map-btn:hover {
+  background-color: #004d9f;
+}
+
+.map-btn-overlay {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  width: calc(100% - 20px);
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.filter-card {
+  border: 1px solid #e7e7e7;
+  border-radius: 8px;
+  padding: 16px;
+  background-color: #ffffff;
+}
+
+/* Hỗ trợ cả .city-filter-group và .filter-group nhưng khóa chặt theo chiều dọc */
+.filters-sidebar .city-filter-group,
+.filters-sidebar .filter-group {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px;
+}
+
+.filters-sidebar .filter-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.filters-sidebar .filter-group-header h4,
+.filters-sidebar .city-filter-group h4,
+.filters-sidebar .filter-group h4 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  color: #1a1a1a;
+}
+
+.filters-sidebar .clear-filter-link {
+  background: none;
+  border: none;
+  color: #006ce4;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.filters-sidebar .clear-filter-link:hover {
+  text-decoration: underline;
+}
+
+.filters-sidebar label.city-filter-item,
+.filters-sidebar .filter-group label {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100%;
+  font-size: 13.5px;
+  color: #262626;
+  cursor: pointer;
+  margin: 0 !important;
+  padding: 2px 0;
+  line-height: 1.4;
+}
+
+.filters-sidebar .filter-checkbox-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filters-sidebar input[type="checkbox"] {
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 !important;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: #006ce4;
+}
+
+.filters-sidebar .count {
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.filter-divider {
+  border: 0;
+  border-top: 1px solid #e7e7e7;
+  margin: 16px 0;
+}
+
+/* Bộ lọc thông minh */
+.smart-filter-box {
+  background-color: #f0f6ff;
+  border: 1px solid #cce0ff;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.smart-filter-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.smart-filter-title h4 {
+  margin: 0 !important;
+  color: #003580 !important;
+  font-size: 15px !important;
+  font-weight: 700;
+}
+
+.sparkle-icon {
+  color: #006ce4;
+  font-size: 16px;
+}
+
+.smart-filter-subtitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+}
+
+.info-icon {
+  color: #6b6b6b;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.smart-filter-input {
+  width: 100%;
+  border: 1px solid #a8c7fa;
+  border-radius: 6px;
+  padding: 8px;
+  font-size: 13px;
+  resize: vertical;
+  outline: none;
+  box-sizing: border-box;
+  font-family: inherit;
+  background-color: #ffffff;
+}
+
+.smart-filter-input:focus {
+  border-color: #006ce4;
+  box-shadow: 0 0 0 2px rgba(0, 108, 228, 0.2);
+}
+
+.smart-search-btn {
+  width: 100%;
+  margin-top: 8px;
+  background-color: #ffffff;
+  color: #006ce4;
+  border: 1px solid #006ce4;
+  padding: 8px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.smart-search-btn:hover {
+  background-color: #e5f0fd;
+}
+
+/* ==================== CỘT PHẢI: DANH SÁCH KHÁCH SẠN ==================== */
+.hotels-main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.results-header-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.results-header-info h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+.status-msg {
+  padding: 30px 20px;
+  background: #ffffff;
+  border: 1px solid #e7e7e7;
+  border-radius: 8px;
+  color: #595959;
+  text-align: center;
+}
+
+/* Thẻ từng khách sạn */
+.hotel-card {
+  display: flex;
+  justify-content: space-between;
+  border: 1px solid #e7e7e7;
+  border-radius: 10px;
+  padding: 16px;
+  gap: 18px;
+  margin-bottom: 16px;
+  background-color: #ffffff;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.hotel-card:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  border-color: #c6d8f0;
+}
+
+/* Khối ảnh khách sạn bên trái */
+.hotel-img-wrap {
+  position: relative;
+  width: 210px;
+  height: 200px;
+  flex-shrink: 0;
+}
+
+.hotel-img-cover {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+  display: block;
+}
+
+.wishlist-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #ffffff;
+  color: #1a1a1a;
+  border: none;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.wishlist-btn:hover {
+  transform: scale(1.08);
+  color: #e11d48;
+}
+
+/* Khối thông tin ở giữa */
+.hotel-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.hotel-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.hotel-title-row h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #006ce4;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.hotel-title-row h3:hover {
+  color: #003b95;
+  text-decoration: underline;
+}
+
+.hotel-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.star-icon {
+  color: #febb02;
+  font-size: 13px;
+}
+
+.hotel-location {
+  font-size: 12.5px;
+  color: #4b5563;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.dot-sep {
+  margin: 0 6px;
+  color: #6b7280;
+  font-weight: 700;
+}
+
+.map-link {
+  color: #006ce4;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.map-link:hover {
+  color: #003b95;
+}
+
+.hotel-desc {
+  font-size: 13.5px;
+  color: #262626;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ==================== KHỐI GIÁ & NÚT XEM CHI TIẾT BÊN PHẢI ==================== */
+.hotel-price-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  min-width: 175px;
+  text-align: right;
+  flex-shrink: 0;
+  padding-left: 16px;
+  border-left: 1px solid #f0f0f0;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.rating-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.25;
+}
+
+.rating-label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.review-count {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.rating-badge {
+  background-color: #003b95;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 14px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  border-radius: 6px 6px 6px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.price-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-top: auto;
+}
+
+.price-Meta {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 4px;
+  white-space: nowrap;
+}
+
+.price-amount {
+  font-size: 20px;
+  font-weight: 800;
+  color: #006ce4;
+  margin-bottom: 10px;
+  white-space: nowrap;
+}
+
+.view-detail-btn {
+  background-color: #006ce4;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.view-detail-btn:hover {
+  background-color: #004d9f;
+}
+
+.view-detail-btn:active {
+  transform: scale(0.98);
+}
+
+/* ==================== MODAL HIỂN THỊ BẢN ĐỒ ==================== */
+.map-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.map-modal-content {
+  background-color: #ffffff;
+  width: 90%;
+  max-width: 900px;
+  height: 80vh;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.map-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px solid #e5e7eb;
+  background-color: #003b95;
+  color: #ffffff;
+}
+
+.map-modal-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.close-map-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-modal-body {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.map-modal-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Responsive trên màn hình nhỏ */
+@media (max-width: 860px) {
+  .results-content-wrapper {
+    flex-direction: column;
+  }
+
+  .filters-sidebar {
+    width: 100%;
+  }
+
+  .hotel-card {
+    flex-direction: column;
+  }
+
+  .hotel-img-wrap {
+    width: 100%;
+    height: 220px;
+  }
+
+  .hotel-price-box {
+    border-left: none;
+    border-top: 1px solid #f0f0f0;
+    padding-left: 0;
+    padding-top: 12px;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+  }
+}

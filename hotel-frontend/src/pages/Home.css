@@ -1,393 +1,216 @@
+/* ==========================================
+   TRANG CHỦ (HOME PAGE) - BỔ SUNG ĐIỂM ĐẾN & LOẠI CHỖ Ở
+   ========================================== */
+
 .home-container {
-  width: 100%;
-  min-height: 100vh;
-  background-color: #f5f5f5;
-}
-
-.home-spacer {
-  height: 35px;
-}
-
-/* Breadcrumb */
-.breadcrumb-bar {
-  max-width: 1150px;
-  margin: 0 auto 15px auto;
-  padding: 0 15px;
-  font-size: 13px;
-  color: #0071c2;
-}
-
-.breadcrumb-bar span {
-  cursor: pointer;
-}
-
-.breadcrumb-bar .current {
-  color: #262626;
-}
-
-/* Layout kết quả tìm kiếm chia 2 cột */
-.search-results-layout {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 0 15px 40px 15px;
-}
-
-.results-content-wrapper {
   display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f5f7fa;
+}
+
+/* ĐỔI PHÔNG THÀNH TRẮNG KEM CỰC KỲ SANG TRỌNG & HIỆN ĐẠI */
+.hero-section {
+  background-color: #fdfbf7;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e2ded7; /* Đường kẻ viền nhẹ tạo cảm giác tinh tế */
+}
+
+.hero-content {
+  display: none;
+}
+
+/* --- CHUNG CHO CÁC SECTION --- */
+section, .main-features-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 50px;
+}
+
+section h2, .main-features-section h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 6px;
+}
+
+.section-subtitle {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+/* --- 1. ĐIỂM ĐẾN ĐANG THỊNH HÀNH --- */
+.trending-grid-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.trending-grid-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
   gap: 20px;
 }
 
-/* Cột trái: Bộ lọc & Bản đồ */
-.filters-sidebar {
-  width: 270px;
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.map-box {
-  background: white;
-  border: 1px solid #e7e7e7;
-  border-radius: 8px;
-  overflow: hidden;
-  padding: 8px;
-}
-
-.map-placeholder {
-  height: 110px;
-  background-color: #ebf3ff;
-  border-radius: 6px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: #0071c2;
-  font-size: 12px;
-  font-weight: 500;
-  gap: 6px;
-}
-
-.map-icon-large {
-  font-size: 24px;
-}
-
-.map-btn {
-  width: 100%;
-  background-color: #0071c2;
-  color: white;
-  border: none;
-  padding: 8px;
-  border-radius: 4px;
-  font-size: 13px;
-  font-weight: bold;
-  margin-top: 8px;
-  cursor: pointer;
-}
-
-.filter-card {
-  background: white;
-  border: 1px solid #e7e7e7;
-  border-radius: 8px;
-  padding: 16px;
-}
-
-.filter-card h3 {
-  font-size: 16px;
-  color: #262626;
-  margin-bottom: 12px;
-  font-weight: bold;
-}
-
-.filter-group {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px solid #e7e7e7;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.filter-group h4 {
-  font-size: 14px;
-  color: #262626;
-  font-weight: bold;
-  margin-bottom: 4px;
-}
-
-.filter-group label {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 13px;
-  color: #262626;
-  cursor: pointer;
-}
-
-.filter-group input[type="checkbox"] {
-  accent-color: #0071c2;
-  cursor: pointer;
-}
-
-.count {
-  color: #6b6b6b;
-  font-size: 12px;
-}
-
-.filter-label-block {
-  font-size: 12px !important;
-  color: #6b6b6b !important;
-  justify-content: flex-start !important;
-}
-
-.smart-filter-input {
-  width: 100%;
-  padding: 8px;
-  border: 1px solid #bdbdbd;
-  border-radius: 4px;
-  font-size: 13px;
-  outline: none;
-}
-
-.filter-submit-btn {
-  background: transparent;
-  border: 1px solid #0071c2;
-  color: #0071c2;
-  padding: 6px;
-  border-radius: 4px;
-  font-size: 13px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.filter-submit-btn:hover {
-  background: #f0f6fc;
-}
-
-/* Cột phải: Danh sách khách sạn */
-.hotels-main-content {
-  flex: 1;
-}
-
-.results-header-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-}
-
-.results-header-info h2 {
-  font-size: 20px;
-  color: #262626;
-  font-weight: bold;
-}
-
-.sort-box {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: white;
-  border: 1px solid #bdbdbd;
-  padding: 8px 12px;
-  border-radius: 20px;
-  font-size: 13px;
-  color: #262626;
-  cursor: pointer;
-}
-
-/* Card khách sạn */
-.hotel-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.hotel-card {
-  background: white;
-  border: 1px solid #e7e7e7;
-  border-radius: 8px;
-  padding: 16px;
-  display: flex;
-  gap: 16px;
+.trending-card {
   position: relative;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-}
-
-.hotel-img-wrap {
-  width: 200px;
-  height: 200px;
-  flex-shrink: 0;
-  position: relative;
-  border-radius: 6px;
+  border-radius: 12px;
   overflow: hidden;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
 }
 
-.hotel-img {
+.trending-card:hover {
+  transform: translateY(-4px);
+}
+
+.trending-card.large {
+  height: 270px;
+}
+
+.trending-card.small {
+  height: 220px;
+}
+
+/* Hình nền mô phỏng cho các điểm đến */
+.trending-img {
   width: 100%;
   height: 100%;
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
 }
 
-/* Màu/Ảnh minh họa mô phỏng ảnh khách sạn thực tế */
-.avec-bg { background-color: #d1c4e9; }
-.kolin-bg { background-color: #b2dfdb; }
-.artur-bg { background-color: #ffe0b2; }
+.can-tho-bg {
+  background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.6)), url('/images/can-tho.jpg');
+}
+.hcm-bg {
+  background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.6)), url('/images/hcm.jpg');
+}
+.danang-bg {
+  background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.6)), url('/images/da-nang.jpg');
+}
+.hanoi-bg {
+  background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.6)), url('/images/ha-noi.jpg');
+}
+.dalat-bg {
+  background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.6)), url('/images/da-lat.jpg');
+}
 
-.wishlist-btn {
+.trending-overlay {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  background: white;
-  border: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #6b6b6b;
-  cursor: pointer;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  bottom: 0;
+  left: 0;
+  padding: 20px;
+  color: #fff;
 }
 
-.wishlist-btn:hover {
-  color: #d32f2f;
+.trending-overlay h3 {
+  font-size: 20px;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  margin: 0;
 }
 
-.hotel-info {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+
+/* --- 2. TÌM THEO LOẠI CHỖ NGHỈ --- */
+.property-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
 }
 
-.hotel-title-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.hotel-title-row h3 {
-  font-size: 18px;
-  color: #0071c2;
-  font-weight: bold;
+.property-card {
   cursor: pointer;
 }
 
-.hotel-title-row h3:hover {
-  text-decoration: underline;
-}
-
-.hotel-stars {
-  color: #feba02;
-  font-size: 12px;
-}
-
-.hotel-location {
-  font-size: 12px;
-  color: #6b6b6b;
-}
-
-.hotel-location .link {
-  color: #0071c2;
-  cursor: pointer;
-}
-
-.hotel-location .link:hover {
-  text-decoration: underline;
-}
-
-.hotel-badge-tag {
-  font-size: 12px;
-  color: #008009;
-  font-weight: 500;
-  margin-top: 4px;
-}
-
-.hotel-distance {
-  font-size: 12px;
-  color: #008009;
-}
-
-.hotel-desc {
-  font-size: 13px;
-  color: #262626;
-  margin-top: 6px;
-  line-height: 1.4;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* Phần đánh giá và nút chọn ngày bên phải card */
-.hotel-pricing-action {
-  width: 180px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: space-between;
-  text-align: right;
-  flex-shrink: 0;
-}
-
-.review-box {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.review-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.review-status {
-  font-size: 14px;
-  font-weight: bold;
-  color: #262626;
-}
-
-.review-count {
-  font-size: 11px;
-  color: #6b6b6b;
-}
-
-.review-score {
-  background-color: #003580;
-  color: white;
-  width: 32px;
-  height: 32px;
-  border-top-left-radius: 6px;
-  border-top-right-radius: 6px;
-  border-bottom-right-radius: 6px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: bold;
-  font-size: 14px;
-}
-
-.sub-score {
-  font-size: 11px;
-  color: #6b6b6b;
-  margin-top: -10px;
-}
-
-.choose-date-btn {
-  background-color: #0071c2;
-  color: white;
-  border: none;
+.property-img {
   width: 100%;
-  padding: 8px 16px;
-  border-radius: 4px;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background 0.2s;
+  height: 160px;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+  transition: transform 0.2s ease;
 }
 
-.choose-date-btn:hover {
-  background-color: #00487a;
+.property-card:hover .property-img {
+  transform: scale(1.02);
+}
+
+.hotel-type-bg { background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=400&q=80'); }
+.apartment-type-bg { background-image: url('https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=400&q=80'); }
+.resort-type-bg { background-image: url('https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=400&q=80'); }
+.villa-type-bg { background-image: url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=400&q=80'); }
+
+.property-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+
+/* --- 3. VÌ SAO CHỌN GOCHEAP --- */
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.feature-card {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.feature-icon-box {
+  width: 48px;
+  height: 48px;
+  background-color: #f2ece1; /* Đổi màu nền icon box sang tone kem hài hòa */
+  color: #1a1a1a;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.feature-card h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+.feature-card p {
+  font-size: 13px;
+  color: #555;
+  line-height: 1.4;
+}
+
+
+/* --- RESPONSIVE --- */
+@media (max-width: 992px) {
+  .trending-grid-top, .trending-grid-bottom {
+    grid-template-columns: 1fr 1fr;
+  }
+  .property-grid, .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .trending-grid-top, .trending-grid-bottom, .property-grid, .features-grid {
+    grid-template-columns: 1fr;
+  }
 }

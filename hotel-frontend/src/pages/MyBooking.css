@@ -1,0 +1,313 @@
+.my-bookings-page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f7f9fa;
+}
+
+.bookings-content {
+  flex: 1;
+  max-width: 920px;
+  width: 100%;
+  margin: 30px auto 60px auto;
+  padding: 0 20px;
+}
+
+.bookings-header-title {
+  margin-bottom: 24px;
+}
+
+.bookings-header-title h2 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #1f2937;
+  margin: 0 0 6px 0;
+}
+
+.bookings-header-title p {
+  color: #6b7280;
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Khung thông báo trống / chưa đăng nhập */
+.not-logged-in-box,
+.empty-bookings-box,
+.loading-state {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 50px 20px;
+  text-align: center;
+  border: 1px solid #e5e7eb;
+  color: #4b5563;
+}
+
+.login-now-btn,
+.book-now-btn {
+  margin-top: 14px;
+  background: #0064d2;
+  color: #ffffff;
+  border: none;
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* Danh sách thẻ đơn đặt */
+.bookings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.booking-card {
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  padding: 22px 24px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+}
+
+.booking-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid #f3f4f6;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+
+.booking-card-left {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.booking-room-thumb {
+  width: 95px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.booking-code {
+  font-size: 12.5px;
+  color: #6b7280;
+}
+
+.hotel-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+  margin: 4px 0;
+}
+
+.room-subtitle {
+  font-size: 13.5px;
+  color: #4b5563;
+  margin: 0;
+}
+
+/* Nhãn trạng thái */
+.booking-status-tag {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.booking-status-tag.confirmed {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.booking-status-tag.completed {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.booking-status-tag.cancelled {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Chi tiết ngày nhận/trả & giá */
+.booking-card-details {
+  display: flex;
+  gap: 45px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-item .label {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.detail-item .val {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.detail-item .val.highlight {
+  color: #0064d2;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* Nút hành động */
+.booking-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-detail {
+  background: #ffffff;
+  border: 1px solid #0064d2;
+  color: #0064d2;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.btn-detail:hover {
+  background: #f0f7ff;
+}
+
+.btn-cancel {
+  background: #ffffff;
+  border: 1px solid #ef4444;
+  color: #ef4444;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.btn-cancel:hover {
+  background: #fef2f2;
+}
+
+/* ================= BẢNG MODAL XEM CHI TIẾT (RỘNG RÃI & THOÁNG MẮT) ================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.modal-box {
+  background: #ffffff;
+  width: 100%;
+  max-width: 560px;
+  border-radius: 16px;
+  padding: 26px 30px !important; /* Khoảng đệm 4 phía giúp chữ không bị dính sát viền */
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.22);
+  box-sizing: border-box;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.modal-close {
+  background: #f1f5f9;
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.modal-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0;
+}
+
+.modal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14.5px;
+  border-bottom: 1px dashed #e2e8f0;
+  padding: 12px 0;
+  gap: 20px;
+}
+
+.modal-row span {
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.modal-row strong {
+  color: #111827;
+  text-align: right;
+  word-break: break-word;
+}
+
+.modal-row.total {
+  border-bottom: none;
+  margin-top: 12px;
+  padding: 14px 18px;
+  background: #f0f7ff;
+  border-radius: 10px;
+  font-size: 15.5px;
+}
+
+.total-price {
+  color: #0064d2 !important;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.modal-footer {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #f1f5f9;
+  display: flex;
+  justify-content: flex-end;
+}

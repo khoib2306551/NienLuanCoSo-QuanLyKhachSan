@@ -1,0 +1,632 @@
+/* =========================================================
+   GOCHEAP MODERN THEME (OPTIMIZED)
+   ========================================================= */
+:root {
+  --gc-hero-gradient: linear-gradient(135deg, #071936 0%, #0d3270 55%, #006ce4 100%);
+  --gc-btn-gradient: linear-gradient(135deg, #006ce4 0%, #0054b4 100%);
+}
+
+/* ---------- 0. SHARED SURFACES & PRIMARY BUTTONS ---------- */
+.feature-card,
+.property-card,
+.filter-card,
+.map-box,
+.hotel-card,
+.room-info-card,
+.booking-card,
+.payment-section-card,
+.summary-sticky-card,
+.payment-success-card,
+.deal-card,
+.profile-card,
+.profile-user-card,
+.profile-nav-menu,
+.auth-card,
+.static-content-card,
+.admin-card,
+.admin-rev-wrapper {
+  background: var(--gc-surface) !important;
+  border: 1px solid var(--gc-border) !important;
+  border-radius: var(--gc-radius-md) !important;
+  box-shadow: var(--gc-shadow-sm) !important;
+}
+
+.search-submit-btn,
+.view-detail-btn,
+.smart-search-btn,
+.map-btn,
+.submit-booking-btn,
+.btn-submit-payment,
+.btn-primary-action,
+.auth-submit-btn,
+.use-now-btn,
+.book-now-btn,
+.btn-primary-save,
+.support-submit-btn {
+  background: var(--gc-btn-gradient) !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-weight: 700 !important;
+  transition: var(--gc-transition) !important;
+}
+
+/* ---------- 1. HEADER & HERO SEARCH BAR ---------- */
+.header-container {
+  background: var(--gc-hero-gradient) !important;
+  color: #ffffff;
+  box-shadow: 0 8px 28px rgba(7, 25, 54, 0.16);
+  position: relative;
+  padding-bottom: 24px !important;
+}
+
+.header-container:has(.header-search-wrapper) {
+  padding-bottom: 60px !important;
+}
+
+.header-container.header-home-hero {
+  padding-bottom: 68px !important;
+}
+
+.navbar-top .logo {
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.04em;
+  color: #ffffff !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar-top .logo::before {
+  content: '✦';
+  color: var(--gc-accent);
+  font-size: 20px;
+}
+
+.header-container .currency,
+.auth-minimal-header .currency {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.header-container .nav-icon,
+.auth-minimal-header .nav-icon {
+  color: #ffffff !important;
+  opacity: 0.92;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.header-container .nav-icon:hover,
+.auth-minimal-header .nav-icon:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.navbar-right .nav-btn {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.28) !important;
+  border-radius: 10px !important;
+  padding: 8px 16px !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  backdrop-filter: blur(8px);
+  transition: var(--gc-transition) !important;
+}
+
+.navbar-right .nav-btn:hover {
+  background: rgba(255, 255, 255, 0.22) !important;
+  transform: translateY(-1px);
+}
+
+.navbar-right .auth-btn {
+  background: #ffffff !important;
+  color: var(--gc-navy) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  padding: 8px 18px !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  box-shadow: 0 4px 12px rgba(7, 25, 54, 0.18);
+  transition: var(--gc-transition) !important;
+}
+
+.navbar-right .auth-btn:hover {
+  background: #f1f5f9 !important;
+  transform: translateY(-1px);
+}
+
+.header-user-pill {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  transition: var(--gc-transition);
+}
+
+.header-user-pill:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.navbar-bottom {
+  gap: 10px !important;
+  padding-bottom: 14px !important;
+}
+
+.navbar-bottom .nav-tab {
+  color: rgba(255, 255, 255, 0.88) !important;
+  border-radius: 999px !important;
+  padding: 9px 18px !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  border: 1px solid transparent !important;
+  transition: var(--gc-transition) !important;
+}
+
+.navbar-bottom .nav-tab:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+.navbar-bottom .nav-tab.active {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.45) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* Hero Banner on Home */
+.gc-hero-banner {
+  max-width: 1140px;
+  margin: 22px auto 12px;
+  padding: 0 20px;
+  color: #ffffff;
+}
+
+.gc-hero-kicker {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.18);
+  border: 1px solid rgba(253, 230, 138, 0.35);
+  padding: 5px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.gc-hero-banner h1 {
+  margin: 0 0 10px;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  line-height: 1.18;
+  color: #ffffff;
+  max-width: 720px;
+}
+
+.gc-hero-banner p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 640px;
+}
+
+/* Floating Modern Search Bar */
+.search-bar-container {
+  background: #ffffff !important;
+  border: 3px solid var(--gc-accent) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--gc-shadow-lg) !important;
+  padding: 6px !important;
+  gap: 6px !important;
+}
+
+.search-input-group {
+  border-radius: 11px !important;
+  background: #f8fafc !important;
+  border: 1px solid transparent !important;
+  transition: var(--gc-transition) !important;
+}
+
+.search-input-group:focus-within {
+  background: #ffffff !important;
+  border-color: var(--gc-primary) !important;
+  box-shadow: 0 0 0 3px rgba(0, 108, 228, 0.12);
+}
+
+.search-input-group .input-field label {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--gc-muted) !important;
+}
+
+.search-submit-btn {
+  border-radius: 11px !important;
+  font-size: 15px !important;
+  padding: 0 28px !important;
+  box-shadow: 0 6px 16px rgba(0, 108, 228, 0.32);
+}
+
+.search-submit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(0, 108, 228, 0.42);
+}
+
+/* ---------- 2. HOME PAGE ---------- */
+.home-container,
+.payment-page-wrapper,
+.admin-page-wrapper {
+  background: var(--gc-bg) !important;
+}
+
+.main-features-section h2,
+.trending-destinations-section h2,
+.property-types-section h2 {
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  color: var(--gc-navy) !important;
+  margin-bottom: 22px !important;
+}
+
+.feature-card,
+.property-card,
+.hotel-card,
+.deal-card {
+  transition: var(--gc-transition) !important;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--gc-shadow-md) !important;
+  border-color: #bfdbfe !important;
+}
+
+.feature-icon-box {
+  background: var(--gc-primary-soft) !important;
+  color: var(--gc-primary) !important;
+  border-radius: 14px !important;
+}
+
+.trending-card {
+  border-radius: var(--gc-radius-lg) !important;
+  overflow: hidden !important;
+  box-shadow: var(--gc-shadow-md) !important;
+  border: none !important;
+}
+
+.trending-card .trending-img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.trending-card:hover .trending-img {
+  transform: scale(1.06);
+}
+
+.trending-overlay h3 {
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.property-card {
+  overflow: hidden !important;
+}
+
+.property-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--gc-shadow-md) !important;
+}
+
+.property-card .property-img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.property-card:hover .property-img {
+  transform: scale(1.05);
+}
+
+.property-card h3 {
+  padding: 14px 16px !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: var(--gc-navy) !important;
+}
+
+/* ---------- 3. CITY RESULTS / SEARCH LISTING ---------- */
+.filter-card,
+.map-box {
+  overflow: hidden;
+}
+
+.hotel-card {
+  padding: 16px !important;
+}
+
+.hotel-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--gc-shadow-md) !important;
+  border-color: #cbd5e1 !important;
+}
+
+.hotel-img-wrap {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+.hotel-img-cover {
+  transition: transform 0.45s ease !important;
+}
+
+.hotel-card:hover .hotel-img-cover {
+  transform: scale(1.05);
+}
+
+.wishlist-btn {
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+}
+
+.hotel-title-row h3 {
+  color: var(--gc-navy) !important;
+  font-weight: 800 !important;
+}
+
+.hotel-title-row h3:hover {
+  color: var(--gc-primary) !important;
+}
+
+.rating-badge {
+  background: var(--gc-navy) !important;
+  color: #ffffff !important;
+  border-radius: 10px 10px 10px 2px !important;
+  font-weight: 800 !important;
+}
+
+.hotel-price-box .price-amount {
+  color: var(--gc-navy) !important;
+  font-weight: 800 !important;
+}
+
+.view-detail-btn,
+.smart-search-btn,
+.map-btn {
+  border-radius: 10px !important;
+  box-shadow: 0 4px 12px rgba(0, 108, 228, 0.22);
+}
+
+.view-detail-btn:hover,
+.smart-search-btn:hover,
+.map-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 108, 228, 0.34);
+}
+
+/* ---------- 4. ROOM DETAIL & CHECKOUT ---------- */
+.room-detail-page .main-image {
+  border-radius: var(--gc-radius-lg) !important;
+  box-shadow: var(--gc-shadow-md) !important;
+}
+
+.amenity-item {
+  background: #f8fafc !important;
+  border: 1px solid var(--gc-border) !important;
+  border-radius: 10px !important;
+  padding: 10px 12px !important;
+  font-weight: 500;
+}
+
+.submit-booking-btn,
+.btn-submit-payment,
+.btn-primary-action {
+  border-radius: 12px !important;
+  box-shadow: 0 6px 18px rgba(0, 108, 228, 0.28);
+}
+
+.submit-booking-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.method-option {
+  border-radius: 12px !important;
+  border: 1.5px solid var(--gc-border) !important;
+  transition: var(--gc-transition) !important;
+}
+
+.method-option.selected {
+  border-color: var(--gc-primary) !important;
+  background: var(--gc-primary-soft) !important;
+  box-shadow: 0 4px 12px rgba(0, 108, 228, 0.1);
+}
+
+/* ---------- 5. DEALS, PROFILE, AUTH & MODALS ---------- */
+.deal-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--gc-shadow-md) !important;
+}
+
+.deals-hero-banner,
+.profile-hero {
+  background: var(--gc-hero-gradient) !important;
+}
+
+.deals-hero-banner {
+  border-radius: var(--gc-radius-lg) !important;
+}
+
+.profile-hero {
+  border-radius: 0 !important;
+}
+
+.auth-minimal-header {
+  background: linear-gradient(135deg, #071936 0%, #0d3270 100%) !important;
+}
+
+.auth-submit-btn,
+.use-now-btn,
+.book-now-btn,
+.btn-primary-save,
+.support-submit-btn {
+  border-radius: 10px !important;
+}
+
+.modal-overlay,
+.admin-modal-overlay,
+.map-modal-overlay {
+  backdrop-filter: blur(4px);
+  background: rgba(8, 28, 58, 0.55) !important;
+}
+
+.modal-box,
+.admin-modal-box,
+.map-modal-content {
+  border-radius: var(--gc-radius-md) !important;
+  box-shadow: var(--gc-shadow-lg) !important;
+  border: 1px solid var(--gc-border) !important;
+}
+
+/* ---------- 6. ADMIN DASHBOARD ---------- */
+.admin-top-bar {
+  background: linear-gradient(135deg, #071936 0%, #0f346c 100%) !important;
+  color: #ffffff !important;
+  border-radius: var(--gc-radius-md) !important;
+  padding: 14px 20px !important;
+  box-shadow: var(--gc-shadow-md) !important;
+}
+
+.admin-account-name {
+  color: #ffffff !important;
+}
+
+.admin-tab-btn {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: rgba(255, 255, 255, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  transition: var(--gc-transition) !important;
+}
+
+.admin-tab-btn.active {
+  background: #ffffff !important;
+  color: var(--gc-navy) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.admin-table thead th {
+  background: #f8fafc !important;
+  color: var(--gc-text-secondary) !important;
+  font-size: 12px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1.5px solid var(--gc-border) !important;
+}
+
+.admin-table tbody tr:hover {
+  background: #f8fafc !important;
+}
+
+.table-header-row .btn-primary {
+  width: auto !important;
+  flex: 0 0 auto;
+}
+
+/* ---------- 7. MODERN DARK NAVY FOOTER ---------- */
+.footer-container {
+  background: #071936 !important;
+  color: rgba(255, 255, 255, 0.82) !important;
+  border-top: none !important;
+}
+
+.footer-column h4 {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+.footer-column ul li {
+  color: rgba(255, 255, 255, 0.72) !important;
+  transition: color 0.18s ease;
+}
+
+.footer-column ul li:hover {
+  color: #60a5fa !important;
+}
+
+.footer-bottom-info {
+  border-top-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+.footer-copyright {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* ---------- 8. RESPONSIVE HEADER & SEARCH BAR ---------- */
+@media (max-width: 768px) {
+  .header-container,
+  .header-container:has(.header-search-wrapper),
+  .header-container.header-home-hero {
+    padding: 0 16px 20px 16px !important;
+  }
+
+  .navbar-top {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 0;
+  }
+
+  .navbar-bottom {
+    flex-wrap: wrap;
+    gap: 6px !important;
+    padding-bottom: 12px !important;
+  }
+
+  .header-search-wrapper {
+    position: static !important;
+    padding: 0 !important;
+    margin-top: 4px;
+  }
+
+  .search-bar-container {
+    flex-direction: column !important;
+    padding: 8px !important;
+    gap: 8px !important;
+    border-radius: 14px !important;
+  }
+
+  .search-input-group {
+    padding: 8px 12px !important;
+  }
+
+  .search-submit-btn {
+    align-self: flex-end;
+    width: auto !important;
+    min-width: 140px;
+    padding: 10px 24px !important;
+    font-size: 14px !important;
+    border-radius: 10px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .search-submit-btn {
+    align-self: stretch;
+    width: 100% !important;
+  }
+}

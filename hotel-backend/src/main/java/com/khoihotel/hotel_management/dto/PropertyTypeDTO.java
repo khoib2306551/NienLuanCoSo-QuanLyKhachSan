@@ -1,0 +1,13 @@
+package com.khoihotel.hotel_management.dto;
+
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class PropertyTypeDTO {
+    private String name;
+    private String bgClass;
+}

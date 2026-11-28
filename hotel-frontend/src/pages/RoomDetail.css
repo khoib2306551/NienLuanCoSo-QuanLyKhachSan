@@ -1,0 +1,319 @@
+.room-detail-page {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 0 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+.detail-header {
+  margin-bottom: 24px;
+}
+
+.back-btn {
+  background: none;
+  border: 1px solid #ccc;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: all 0.2s;
+}
+
+.back-btn:hover {
+  background-color: #f0f0f0;
+}
+
+.detail-header h1 {
+  font-size: 28px;
+  margin: 6px 0;
+  color: #1a202c;
+}
+
+.location-tag {
+  color: #718096;
+  font-size: 15px;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1.8fr 1.2fr;
+  gap: 32px;
+}
+
+@media (max-width: 900px) {
+  .detail-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.main-image {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* KHUNG MÔ TẢ PHÒNG & TIỆN ÍCH */
+.room-info-card {
+  margin-top: 24px;
+  background: #ffffff;
+  padding: 24px 28px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+.room-info-card h2 {
+  font-size: 20px;
+  color: #1a202c;
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.description-text {
+  color: #4a5568;
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.room-info-card h3 {
+  font-size: 18px;
+  color: #1a202c;
+  margin-bottom: 14px;
+}
+
+.amenities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.amenity-item {
+  background: #f8fafc;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* KHUNG FORM ĐẶT PHÒNG BÊN PHẢI */
+.booking-card {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+  border: 1px solid #e2e8f0;
+  position: sticky;
+  top: 20px;
+}
+
+.price-tag {
+  margin-bottom: 20px;
+  border-bottom: 1px solid #edf2f7;
+  padding-bottom: 16px;
+}
+
+.price-amount {
+  font-size: 26px;
+  font-weight: bold;
+  color: #0066cc;
+}
+
+.price-unit {
+  color: #718096;
+  font-size: 14px;
+}
+
+.booking-form .form-group {
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.booking-form label {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #4a5568;
+}
+
+.booking-form input, .booking-form textarea {
+  padding: 10px 12px;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.booking-form input:focus, .booking-form textarea:focus {
+  border-color: #0066cc;
+}
+
+.price-breakdown {
+  background: #f8fafc;
+  padding: 14px;
+  border-radius: 8px;
+  margin: 16px 0;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #4a5568;
+  margin-bottom: 6px;
+}
+
+.breakdown-row.total {
+  border-top: 1px dashed #cbd5e0;
+  padding-top: 8px;
+  margin-top: 8px;
+  font-weight: bold;
+  font-size: 16px;
+  color: #1a202c;
+}
+
+.total-value {
+  color: #e53e3e;
+}
+
+.submit-booking-btn {
+  width: 100%;
+  padding: 14px;
+  background: #0066cc;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.submit-booking-btn:hover {
+  background: #0052a3;
+}
+
+.submit-booking-btn:disabled {
+  background: #a0aec0;
+  cursor: not-allowed;
+}
+
+/* ================= MODAL THÔNG BÁO ĐẶT PHÒNG THÀNH CÔNG ================= */
+.modal-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  background: rgba(0, 0, 0, 0.65) !important;
+  backdrop-filter: blur(4px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 99999 !important;
+}
+
+.modal-overlay .modal-content {
+  background: #ffffff !important;
+  color: #1e293b !important;
+  padding: 36px 30px !important;
+  border-radius: 16px !important;
+  text-align: center !important;
+  width: 90% !important;
+  max-width: 440px !important;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid #e2e8f0 !important;
+  animation: popIn 0.25s ease-out !important;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-overlay .success-icon {
+  width: 64px !important;
+  height: 64px !important;
+  border-radius: 50% !important;
+  background: #10b981 !important;
+  color: #ffffff !important;
+  font-size: 32px !important;
+  margin: 0 auto 16px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35) !important;
+}
+
+.modal-overlay .modal-content h2 {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  color: #0f172a !important;
+  margin: 0 0 8px 0 !important;
+}
+
+.modal-overlay .modal-content p {
+  color: #64748b !important;
+  font-size: 14px !important;
+  margin: 0 0 18px 0 !important;
+}
+
+.modal-overlay .modal-summary {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  padding: 16px !important;
+  border-radius: 10px !important;
+  text-align: left !important;
+  margin-bottom: 22px !important;
+}
+
+.modal-overlay .modal-summary p {
+  color: #334155 !important;
+  font-size: 14px !important;
+  margin: 8px 0 !important;
+}
+
+.modal-overlay .modal-summary strong {
+  color: #0f172a !important;
+}
+
+.modal-overlay .confirm-btn {
+  width: 100% !important;
+  padding: 13px !important;
+  background: #0066cc !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  transition: background 0.2s ease !important;
+}
+
+.modal-overlay .confirm-btn:hover {
+  background: #0052a3 !important;
+}

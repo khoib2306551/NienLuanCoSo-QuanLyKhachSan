@@ -1,0 +1,244 @@
+/* Tổng quan trang Auth */
+.auth-page {
+  background-color: #f5f7fa;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 1. HEADER TỐI GIẢN (Phong cách GoCheap) */
+.auth-minimal-header {
+  background-color: #003580; /* Màu xanh thương hiệu GoCheap */
+  padding: 15px 40px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.auth-header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.auth-logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: 0.5px;
+}
+
+.auth-header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.auth-header-right .currency {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.auth-header-right .vietnam-flag-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.auth-header-right .nav-icon {
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.auth-header-right .nav-icon:hover {
+  opacity: 0.8;
+}
+
+/* 2. KHUNG CHỨA FORM CHÍNH */
+.auth-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.auth-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 500px;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 53, 128, 0.08);
+}
+
+/* Tab chuyển đổi Đăng nhập / Đăng ký */
+.auth-tabs {
+  display: flex;
+  background: #f0f3f8;
+  border-radius: 8px;
+  padding: 4px;
+  margin-bottom: 25px;
+}
+
+.auth-tab-btn {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  font-weight: 600;
+  color: #555;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.auth-tab-btn.active {
+  background: #ffffff;
+  color: #003580;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Tiêu đề form */
+.auth-header-text {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.auth-header-text h2 {
+  font-size: 22px;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+.auth-header-text p {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* Inputs */
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"] {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid #dcdcdc;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+  outline: none;
+}
+
+.form-group input:focus {
+  border-color: #003580;
+  box-shadow: 0 0 0 3px rgba(0, 53, 128, 0.1);
+}
+
+/* Giới tính */
+.gender-options {
+  display: flex;
+  gap: 20px;
+  padding-top: 5px;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+}
+
+/* Checkbox */
+.form-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: #555;
+  cursor: pointer;
+}
+
+.form-checkbox input {
+  margin-top: 2px;
+}
+
+/* Nút Submit */
+.auth-submit-btn {
+  width: 100%;
+  padding: 12px;
+  background-color: #003580;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.auth-submit-btn:hover {
+  background-color: #00224f;
+}
+
+/* Switch link */
+.auth-switch-text {
+  text-align: center;
+  font-size: 13px;
+  color: #666;
+  margin-top: 18px;
+}
+
+.switch-link {
+  color: #003580;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.auth-footer-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.forgot-password {
+  font-size: 13px;
+  color: #003580;
+  cursor: pointer;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}

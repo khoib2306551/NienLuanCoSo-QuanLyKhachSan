@@ -196,6 +196,7 @@ export default function BookingsTab({ bookings, rooms, onSelectBooking, onRefres
           b.id !== booking.id &&
           b.roomId === booking.roomId &&
           b.status !== 'CANCELLED' &&
+          b.status !== 'COMPLETED' &&
           b.paymentStatus !== 'CANCELLED' &&
           b.checkInDate < booking.checkOutDate &&
           b.checkOutDate > booking.checkInDate

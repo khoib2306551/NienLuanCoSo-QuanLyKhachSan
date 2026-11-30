@@ -59,8 +59,14 @@ export default function RoomsTab({
   const [selectedCell, setSelectedCell] = useState(null); // { room, dateStr, matchedBookings }
 
   const activeBookings = useMemo(
-    () => bookings.filter((b) => b.status !== 'CANCELLED' && b.paymentStatus !== 'CANCELLED'),
-    [bookings]
+      () =>
+        bookings.filter(
+          (b) =>
+            b.status !== 'CANCELLED' &&
+            b.status !== 'COMPLETED' &&
+            b.paymentStatus !== 'CANCELLED'
+        ),
+      [bookings]
   );
 
   const calendarDays = useMemo(

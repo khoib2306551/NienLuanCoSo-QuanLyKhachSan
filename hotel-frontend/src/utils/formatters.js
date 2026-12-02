@@ -32,8 +32,9 @@ export function calculateNights(checkInDate, checkOutDate) {
   const start = new Date(checkInDate);
   const end = new Date(checkOutDate);
   if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) return 0;
-  const diff = Math.ceil((end - start) / (1000 * 60 * 60 * 24));
-  return diff > 0 ? diff : 0;
+  const diff = Math.round((end - start) / (1000 * 60 * 60 * 24));
+  if (diff < 0) return 0;
+  return diff === 0 ? 1 : diff;
 }
 
 export function extractErrorMessage(error, fallback = 'Có lỗi xảy ra, vui lòng thử lại.') {

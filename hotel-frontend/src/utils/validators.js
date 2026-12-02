@@ -34,8 +34,8 @@ export function validateDateRange(checkIn, checkOut, { allowPast = false } = {})
   if (!allowPast && checkIn < today) {
     return 'Ngày nhận phòng không được nhỏ hơn ngày hôm nay.';
   }
-  if (checkOut <= checkIn) {
-    return 'Ngày trả phòng phải sau ngày nhận phòng ít nhất 1 ngày.';
+  if (checkOut < checkIn) {
+    return 'Ngày trả phòng không được nhỏ hơn ngày nhận phòng.';
   }
   return null;
 }

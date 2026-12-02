@@ -79,8 +79,8 @@ public class PaymentServiceImpl implements PaymentService {
             if (request.getCheckInDate().isBefore(LocalDate.now())) {
                 throw ApiException.badRequest("Ngày nhận phòng không được nhỏ hơn ngày hôm nay.");
             }
-            if (!request.getCheckOutDate().isAfter(request.getCheckInDate())) {
-                throw ApiException.badRequest("Ngày trả phòng phải sau ngày nhận phòng ít nhất 1 ngày!");
+            if (request.getCheckOutDate().isBefore(request.getCheckInDate())) {
+                throw ApiException.badRequest("Ngày trả phòng không được nhỏ hơn ngày nhận phòng.");
             }
 
             // Khóa bi quan trên Room chống overbooking khi nhiều yêu cầu thanh toán đồng thời
@@ -108,10 +108,13 @@ public class PaymentServiceImpl implements PaymentService {
         if (booking.getStatus() != BookingStatus.CONFIRMED) {
             int maxRooms = (lockedRoom.getQuantity() != null && lockedRoom.getQuantity() > 0)
                     ? lockedRoom.getQuantity() : 3;
+            LocalDate effectiveCheckOut = booking.getCheckOutDate().isEqual(booking.getCheckInDate())
+                    ? booking.getCheckInDate().plusDays(1)
+                    : booking.getCheckOutDate();
             long conflicting = bookingRepository.countConflictingBookings(
                     lockedRoom.getId(),
                     booking.getCheckInDate(),
-                    booking.getCheckOutDate(),
+                    effectiveCheckOut,
                     ACTIVE_BOOKING_STATUSES,
                     booking.getId()
             );

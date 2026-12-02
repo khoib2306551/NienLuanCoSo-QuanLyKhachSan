@@ -34,10 +34,11 @@ public class PricingService {
     );
 
     public BigDecimal calculateRoomSubtotal(Room room, LocalDate checkIn, LocalDate checkOut) {
-        long nights = ChronoUnit.DAYS.between(checkIn, checkOut);
-        if (nights <= 0) {
-            throw ApiException.badRequest("Ngày trả phòng phải sau ngày nhận phòng ít nhất 1 ngày.");
+        long days = ChronoUnit.DAYS.between(checkIn, checkOut);
+        if (days < 0) {
+            throw ApiException.badRequest("Ngày trả phòng không được nhỏ hơn ngày nhận phòng.");
         }
+        long nights = (days == 0) ? 1 : days;
         BigDecimal pricePerNight = room.getPrice() != null ? room.getPrice() : BigDecimal.ZERO;
         return pricePerNight.multiply(BigDecimal.valueOf(nights));
     }

@@ -50,19 +50,22 @@ public class BookingServiceImpl implements BookingService {
         if (request.getCheckInDate().isBefore(LocalDate.now())) {
             throw ApiException.badRequest("Ngày nhận phòng không được nhỏ hơn ngày hôm nay.");
         }
-        if (!request.getCheckOutDate().isAfter(request.getCheckInDate())) {
-            throw ApiException.badRequest("Ngày trả phòng phải sau ngày nhận phòng ít nhất 1 ngày.");
+        if (request.getCheckOutDate().isBefore(request.getCheckInDate())) {
+            throw ApiException.badRequest("Ngày trả phòng không được nhỏ hơn ngày nhận phòng.");
         }
 
-        // Khóa bi quan PESSIMISTIC_WRITE trên bản ghi Room để ngăn race condition (overbooking)
+        // Khóa bi quan PESSIMISTIC_WRITE trên bản ghi Room để ngăn overbooking
         Room room = roomRepository.findByIdForUpdate(request.getRoomId())
                 .orElseThrow(() -> ApiException.notFound("Phòng không tồn tại: " + request.getRoomId()));
 
         int maxRooms = (room.getQuantity() != null && room.getQuantity() > 0) ? room.getQuantity() : 3;
+        LocalDate effectiveCheckOut = request.getCheckOutDate().isEqual(request.getCheckInDate())
+                ? request.getCheckInDate().plusDays(1)
+                : request.getCheckOutDate();
         long overlapping = bookingRepository.countConflictingBookings(
                 room.getId(),
                 request.getCheckInDate(),
-                request.getCheckOutDate(),
+                effectiveCheckOut,
                 ACTIVE_BOOKING_STATUSES,
                 null
         );

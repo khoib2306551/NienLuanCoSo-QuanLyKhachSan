@@ -70,7 +70,7 @@ export default function RoomDetail() {
 
   useEffect(() => {
     if (!room?.id || !formData.checkInDate || !formData.checkOutDate) return;
-    if (formData.checkOutDate <= formData.checkInDate) {
+    if (formData.checkOutDate < formData.checkInDate) {
       setRemainingRooms(null);
       return;
     }

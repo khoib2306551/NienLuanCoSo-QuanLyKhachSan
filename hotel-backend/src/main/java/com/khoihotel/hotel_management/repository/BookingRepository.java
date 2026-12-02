@@ -27,14 +27,13 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
 
     List<Booking> findByStatus(BookingStatus status);
 
-    @Query("""
-            SELECT COUNT(b) FROM Booking b
-            WHERE b.room.id = :roomId
-              AND b.status IN :activeStatuses
-              AND b.checkInDate < :checkOut
-              AND b.checkOutDate > :checkIn
-              AND (:excludeBookingId IS NULL OR b.id <> :excludeBookingId)
-            """)
+    @Query("SELECT COUNT(b) FROM Booking b " +
+            "WHERE b.room.id = :roomId " +
+            "AND b.status IN :activeStatuses " +
+            "AND b.checkInDate < :checkOut " +
+            "AND (b.checkOutDate > :checkIn " +
+            "OR (b.checkOutDate = b.checkInDate AND b.checkInDate >= :checkIn)) " +
+            "AND (:excludeBookingId IS NULL OR b.id <> :excludeBookingId)")
     long countConflictingBookings(
             @Param("roomId") Long roomId,
             @Param("checkIn") LocalDate checkIn,
@@ -43,13 +42,12 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
             @Param("excludeBookingId") Long excludeBookingId
     );
 
-    @Query("""
-            SELECT b.room.id, COUNT(b) FROM Booking b
-            WHERE b.status IN :activeStatuses
-              AND b.checkInDate < :checkOut
-              AND b.checkOutDate > :checkIn
-            GROUP BY b.room.id
-            """)
+    @Query("SELECT b.room.id, COUNT(b) FROM Booking b " +
+            "WHERE b.status IN :activeStatuses " +
+            "AND b.checkInDate < :checkOut " +
+            "AND (b.checkOutDate > :checkIn " +
+            "OR (b.checkOutDate = b.checkInDate AND b.checkInDate >= :checkIn)) " +
+            "GROUP BY b.room.id")
     List<Object[]> countActiveBookingsGroupedByRoom(
             @Param("checkIn") LocalDate checkIn,
             @Param("checkOut") LocalDate checkOut,

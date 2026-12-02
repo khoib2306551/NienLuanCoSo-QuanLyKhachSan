@@ -10,7 +10,7 @@ import java.math.BigDecimal;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class RoomRequestDTO {
+public class RoomRequest {
 
     @NotBlank(message = "Tên khách sạn / phòng không được để trống.")
     @Size(max = 200, message = "Tên khách sạn không được vượt quá 200 ký tự.")

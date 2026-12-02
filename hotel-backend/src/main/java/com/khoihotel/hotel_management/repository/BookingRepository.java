@@ -27,7 +27,6 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
 
     List<Booking> findByStatus(BookingStatus status);
 
-    // Đếm tất cả đơn đang giữ chỗ (CONFIRMED và PENDING) để chống overbooking
     @Query("""
             SELECT COUNT(b) FROM Booking b
             WHERE b.room.id = :roomId
@@ -44,7 +43,6 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
             @Param("excludeBookingId") Long excludeBookingId
     );
 
-    // Truy vấn gom nhóm 1 lần duy nhất cho /api/rooms/availability (khắc phục lỗi N+1)
     @Query("""
             SELECT b.room.id, COUNT(b) FROM Booking b
             WHERE b.status IN :activeStatuses
@@ -58,13 +56,11 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
             @Param("activeStatuses") Collection<BookingStatus> activeStatuses
     );
 
-    // Chuyển các đơn đã qua ngày trả phòng sang COMPLETED (gọi bởi @Scheduled, không chạy trong GET)
     @Modifying
-    @Query("""
-            UPDATE Booking b
-            SET b.status = com.khoihotel.hotel_management.model.BookingStatus.COMPLETED
-            WHERE b.checkOutDate < :today
-              AND b.status = com.khoihotel.hotel_management.model.BookingStatus.CONFIRMED
-            """)
+    @Query("UPDATE Booking b " +
+            "SET b.status = com.khoihotel.hotel_management.model.BookingStatus.COMPLETED " +
+            "WHERE b.checkOutDate < :today " +
+            "AND b.status = com.khoihotel.hotel_management.model.BookingStatus.CONFIRMED " +
+            "AND EXISTS (SELECT i FROM Invoice i WHERE i.booking = b AND i.paymentStatus = 'PAID')")
     int markExpiredBookingsCompleted(@Param("today") LocalDate today);
 }

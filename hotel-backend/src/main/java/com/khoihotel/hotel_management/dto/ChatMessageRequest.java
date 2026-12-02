@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class ChatMessageRequestDTO {
+public class ChatMessageRequest {
 
     @NotBlank(message = "Thiếu mã phiên hội thoại (sessionId).")
     private String sessionId;

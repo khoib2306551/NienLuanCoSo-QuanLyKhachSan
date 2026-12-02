@@ -12,7 +12,7 @@ import java.math.BigDecimal;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class RoomResponseDTO {
+public class RoomResponse {
     private Long id;
     private String name;
     private String city;
@@ -25,8 +25,8 @@ public class RoomResponseDTO {
     private String description;
     private Integer quantity;
 
-    public static RoomResponseDTO fromEntity(Room room) {
-        return RoomResponseDTO.builder()
+    public static RoomResponse fromEntity(Room room) {
+        return RoomResponse.builder()
                 .id(room.getId())
                 .name(room.getName())
                 .city(room.getCity())

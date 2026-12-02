@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class BookingStatusUpdateDTO {
+public class BookingStatusUpdate {
 
     @NotBlank(message = "Trạng thái mới không được để trống.")
     private String status;

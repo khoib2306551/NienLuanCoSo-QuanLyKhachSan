@@ -1,6 +1,6 @@
 package com.khoihotel.hotel_management.controller;
 
-import com.khoihotel.hotel_management.dto.ChatMessageRequestDTO;
+import com.khoihotel.hotel_management.dto.ChatMessageRequest;
 import com.khoihotel.hotel_management.service.ChatSupportService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -29,7 +29,7 @@ public class ChatSupportController {
 
     @PostMapping("/send")
     public ResponseEntity<Map<String, Object>> sendMessage(
-            @Valid @RequestBody ChatMessageRequestDTO request
+            @Valid @RequestBody ChatMessageRequest request
     ) {
         return ResponseEntity.ok(chatSupportService.sendMessage(request));
     }

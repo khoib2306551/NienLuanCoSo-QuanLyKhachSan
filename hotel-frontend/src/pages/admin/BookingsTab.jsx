@@ -182,44 +182,41 @@ export default function BookingsTab({ bookings, rooms, onSelectBooking, onRefres
   const paginatedBookings = filteredBookings.slice(startIdx, startIdx + PAGE_SIZE);
 
   const handleUpdateStatus = async (booking, newStatus) => {
-    if (busyId === booking.id || booking.status === newStatus) return;
+      if (busyId === booking.id || booking.status === newStatus) return;
 
-    if (booking.status === 'COMPLETED' && newStatus === 'CANCELLED') {
-      warning(`Đơn #${booking.id} đã hoàn thành, không thể chuyển sang trạng thái Đã hủy.`);
-      return;
-    }
-
-    if (booking.status === 'CANCELLED' && newStatus !== 'CANCELLED') {
-      const roomQty = Number(roomsById[booking.roomId]?.quantity || DEFAULT_ROOM_QUANTITY);
-      const overlappingActiveCount = bookings.filter(
-        (b) =>
-          b.id !== booking.id &&
-          b.roomId === booking.roomId &&
-          b.status !== 'CANCELLED' &&
-          b.status !== 'COMPLETED' &&
-          b.paymentStatus !== 'CANCELLED' &&
-          b.checkInDate < booking.checkOutDate &&
-          b.checkOutDate > booking.checkInDate
-      ).length;
-
-      if (overlappingActiveCount >= roomQty) {
-        warning(
-          `Không thể kích hoạt lại đơn #${booking.id}! Phòng "${booking.roomName}" đã kín (${overlappingActiveCount}/${roomQty} phòng) trong khoảng ${booking.checkInDate} → ${booking.checkOutDate}.`
-        );
+      if (booking.status === 'COMPLETED' || booking.status === 'CANCELLED') {
+        warning(`Đơn #${booking.id} đã chốt trạng thái, không thể chỉnh sửa thêm.`);
         return;
       }
-    }
 
-    setBusyId(booking.id);
-    try {
-      await bookingService.updateStatus(booking.id, newStatus);
-      success(`Đã cập nhật trạng thái đơn #${booking.id}.`);
-      onRefresh();
-    } catch (err) {
-      showError(extractErrorMessage(err, 'Lỗi cập nhật trạng thái đơn đặt phòng.'));
-    } finally {
-      setBusyId(null);
-    }
+      if (newStatus === 'COMPLETED' && booking.paymentStatus !== 'PAID') {
+        warning(`Vui lòng xác nhận thu tiền cho đơn #${booking.id} trước khi hoàn thành.`);
+        return;
+      }
+
+      if (newStatus === 'COMPLETED' || newStatus === 'CANCELLED') {
+        const isCancelAction = newStatus === 'CANCELLED';
+        const accepted = await confirm({
+          title: isCancelAction ? 'Xác nhận hủy đơn' : 'Xác nhận hoàn thành đơn',
+          message: isCancelAction
+            ? `Sau khi hủy đơn #${booking.id}, trạng thái sẽ bị khóa và không thể đổi lại. Bạn chắc chắn muốn hủy?`
+            : `Sau khi chuyển đơn #${booking.id} sang Hoàn thành, trạng thái sẽ bị khóa. Bạn chắc chắn muốn xác nhận?`,
+          confirmText: isCancelAction ? 'Hủy đơn' : 'Hoàn thành',
+          danger: isCancelAction
+        });
+        if (!accepted) return;
+      }
+
+      setBusyId(booking.id);
+      try {
+        await bookingService.updateStatus(booking.id, newStatus);
+        success(`Đã cập nhật trạng thái đơn #${booking.id}.`);
+        onRefresh();
+      } catch (err) {
+        showError(extractErrorMessage(err, 'Không thể cập nhật trạng thái đơn đặt phòng.'));
+      } finally {
+        setBusyId(null);
+      }
   };
 
   const handleMarkAsPaid = async (bookingId) => {
@@ -288,8 +285,14 @@ export default function BookingsTab({ bookings, rooms, onSelectBooking, onRefres
   };
 
   const renderBookingRow = (b, { hideRoom = false, hideCustomer = false } = {}) => {
-    const isCancelled = b.status === 'CANCELLED' || b.paymentStatus === 'CANCELLED';
-    const isBusy = busyId === b.id;
+      const isCancelled = b.status === 'CANCELLED' || b.paymentStatus === 'CANCELLED';
+      const isCompleted = b.status === 'COMPLETED';
+      const isLocked = isCancelled || isCompleted;
+      const isOverdueUnpaid =
+        !isLocked &&
+        Boolean(b.checkOutDate && b.checkOutDate < todayStr) &&
+        b.paymentStatus !== 'PAID';
+      const isBusy = busyId === b.id;
 
     return (
       <tr key={b.id} className={isCancelled ? 'row-cancelled' : ''}>
@@ -363,16 +366,41 @@ export default function BookingsTab({ bookings, rooms, onSelectBooking, onRefres
         </td>
 
         <td>
-          <select
-            className={`status-select ${(b.status || 'CONFIRMED').toLowerCase()}`}
-            value={b.status || 'CONFIRMED'}
-            disabled={isBusy}
-            onChange={(e) => handleUpdateStatus(b, e.target.value)}
-          >
-            <option value="CONFIRMED">Đã xác nhận</option>
-            <option value="COMPLETED">Hoàn thành</option>
-            <option value="CANCELLED">Đã hủy</option>
-          </select>
+          {isLocked ? (
+            <span
+              className={`status-pill ${isCancelled ? 'cancelled' : 'paid'}`}
+              style={{ whiteSpace: 'nowrap', display: 'inline-block' }}
+              title="Trạng thái đã chốt, không thể thay đổi"
+            >
+              {isCancelled ? '✕ Đã hủy' : '✓ Hoàn thành'}
+            </span>
+          ) : (
+            <>
+              <select
+                className={`status-select ${(b.status || 'CONFIRMED').toLowerCase()}`}
+                value={b.status || 'CONFIRMED'}
+                disabled={isBusy}
+                onChange={(e) => handleUpdateStatus(b, e.target.value)}
+              >
+                <option value="CONFIRMED">Đã xác nhận</option>
+                <option value="COMPLETED">Hoàn thành</option>
+                <option value="CANCELLED">Đã hủy</option>
+              </select>
+
+              {isOverdueUnpaid && (
+                <div
+                  style={{
+                    marginTop: '6px',
+                    fontSize: '11.5px',
+                    fontWeight: 600,
+                    color: '#b45309'
+                  }}
+                >
+                  Quá hạn trả — cần thu tiền hoặc hủy
+                </div>
+              )}
+            </>
+          )}
         </td>
 
         <td>

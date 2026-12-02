@@ -10,7 +10,7 @@ import java.time.LocalDate;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class BookingRequestDTO {
+public class BookingRequest {
 
     @NotNull(message = "Mã phòng không được để trống.")
     private Long roomId;

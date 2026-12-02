@@ -1,7 +1,7 @@
 package com.khoihotel.hotel_management.service.impl;
 
-import com.khoihotel.hotel_management.dto.BookingRequestDTO;
-import com.khoihotel.hotel_management.dto.BookingResponseDTO;
+import com.khoihotel.hotel_management.dto.BookingRequest;
+import com.khoihotel.hotel_management.dto.BookingResponse;
 import com.khoihotel.hotel_management.exception.ApiException;
 import com.khoihotel.hotel_management.model.Booking;
 import com.khoihotel.hotel_management.model.BookingStatus;
@@ -43,7 +43,7 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     @Transactional
-    public BookingResponseDTO createBooking(BookingRequestDTO request, User currentUser) {
+    public BookingResponse createBooking(BookingRequest request, User currentUser) {
         if (currentUser == null) {
             throw ApiException.unauthorized("Vui lòng đăng nhập tài khoản để đặt phòng!");
         }
@@ -98,7 +98,7 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     @Transactional(readOnly = true)
-    public BookingResponseDTO getBookingById(Long id, User currentUser) {
+    public BookingResponse getBookingById(Long id, User currentUser) {
         Booking booking = bookingRepository.findById(id)
                 .orElseThrow(() -> ApiException.notFound("Không tìm thấy đơn đặt phòng #" + id));
         assertOwnerOrAdmin(booking, currentUser);
@@ -108,7 +108,7 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<BookingResponseDTO> getBookingsByUserId(Long userId, User currentUser) {
+    public List<BookingResponse> getBookingsByUserId(Long userId, User currentUser) {
         if (currentUser == null) {
             throw ApiException.unauthorized("Vui lòng đăng nhập để xem đơn đặt phòng.");
         }
@@ -122,14 +122,14 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<BookingResponseDTO> getAllBookings() {
+    public List<BookingResponse> getAllBookings() {
         List<Booking> bookings = bookingRepository.findAllWithRoomOrderByIdDesc();
         return mapListWithInvoices(bookings);
     }
 
     @Override
     @Transactional
-    public BookingResponseDTO cancelBooking(Long id, User currentUser) {
+    public BookingResponse cancelBooking(Long id, User currentUser) {
         Booking booking = bookingRepository.findById(id)
                 .orElseThrow(() -> ApiException.notFound("Không tìm thấy đơn đặt phòng #" + id));
         assertOwnerOrAdmin(booking, currentUser);
@@ -156,70 +156,49 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     @Transactional
-    public BookingResponseDTO updateBookingStatus(Long id, String rawStatus) {
+    public BookingResponse updateBookingStatus(Long id, String rawStatus) {
         Booking booking = bookingRepository.findById(id)
                 .orElseThrow(() -> ApiException.notFound("Không tìm thấy đơn đặt phòng #" + id));
-
         BookingStatus newStatus;
         try {
             newStatus = BookingStatus.valueOf(rawStatus.trim().toUpperCase());
         } catch (IllegalArgumentException e) {
-            throw ApiException.badRequest("Trạng thái đơn không hợp lệ: " + rawStatus);
+            throw ApiException.badRequest("Trạng thái đơn không hợp lệ.");
         }
-
         BookingStatus currentStatus = booking.getStatus();
         if (currentStatus == newStatus) {
             Invoice inv = invoiceRepository.findByBookingId(booking.getId()).orElse(null);
             return mapToDTO(booking, inv);
         }
 
-        // Chặn luồng chuyển trạng thái bất hợp lệ
-        if (currentStatus == BookingStatus.COMPLETED && newStatus == BookingStatus.CANCELLED) {
-            throw ApiException.badRequest("Không thể hủy đơn đặt phòng đã hoàn thành.");
+        // Khóa cứng trạng thái cuối: đã hoàn thành hoặc đã hủy không được chỉnh sửa nữa
+        if (currentStatus == BookingStatus.COMPLETED) {
+            throw ApiException.badRequest("Đơn đặt phòng đã hoàn thành, không thể thay đổi trạng thái.");
         }
-
-        // Nếu khôi phục từ CANCELLED sang CONFIRMED/PENDING: khóa phòng & kiểm tra lại trùng lịch
-        if (currentStatus == BookingStatus.CANCELLED && ACTIVE_BOOKING_STATUSES.contains(newStatus)) {
-            Room room = roomRepository.findByIdForUpdate(booking.getRoom().getId())
-                    .orElseThrow(() -> ApiException.notFound("Không tìm thấy phòng liên kết."));
-            int maxRooms = (room.getQuantity() != null && room.getQuantity() > 0) ? room.getQuantity() : 3;
-            long overlapping = bookingRepository.countConflictingBookings(
-                    room.getId(),
-                    booking.getCheckInDate(),
-                    booking.getCheckOutDate(),
-                    ACTIVE_BOOKING_STATUSES,
-                    booking.getId()
-            );
-            if (overlapping >= maxRooms) {
-                throw ApiException.conflict(
-                        "Không thể khôi phục đơn #" + id + " vì phòng đã kín (" + overlapping + "/" + maxRooms + ")."
-                );
-            }
+        if (currentStatus == BookingStatus.CANCELLED) {
+            throw ApiException.badRequest("Đơn đặt phòng đã hủy, không thể thay đổi trạng thái.");
         }
+        Invoice invoice = invoiceRepository.findByBookingId(booking.getId()).orElse(null);
 
+        // Chặn hoàn thành đơn khi chưa thu tiền tại khách sạn
+        if (newStatus == BookingStatus.COMPLETED
+                && (invoice == null || !"PAID".equalsIgnoreCase(invoice.getPaymentStatus()))) {
+            throw ApiException.badRequest("Vui lòng xác nhận thu tiền trước khi chuyển đơn sang Hoàn thành.");
+        }
         booking.setStatus(newStatus);
         bookingRepository.save(booking);
 
-        Invoice invoice = invoiceRepository.findByBookingId(booking.getId()).orElse(null);
-        if (invoice != null) {
-            if (newStatus == BookingStatus.CANCELLED) {
-                invoice.setPaymentStatus("CANCELLED");
-                invoiceRepository.save(invoice);
-            } else if ("CANCELLED".equals(invoice.getPaymentStatus())) {
-                invoice.setPaymentStatus(
-                        "PAY_AT_HOTEL".equalsIgnoreCase(invoice.getPaymentMethod()) ? "PENDING_AT_HOTEL" : "PAID"
-                );
-                invoiceRepository.save(invoice);
-            }
+        if (invoice != null && newStatus == BookingStatus.CANCELLED) {
+            invoice.setPaymentStatus("CANCELLED");
+            invoiceRepository.save(invoice);
         }
-
         sseService.notifyBookingUpdateAfterCommit();
         return mapToDTO(booking, invoice);
     }
 
     @Override
     @Transactional
-    public BookingResponseDTO markAsPaid(Long id) {
+    public BookingResponse markAsPaid(Long id) {
         Booking booking = bookingRepository.findById(id)
                 .orElseThrow(() -> ApiException.notFound("Không tìm thấy đơn đặt phòng #" + id));
 
@@ -279,7 +258,7 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     @Transactional
-    @Scheduled(cron = "0 5 0 * * *")
+    @Scheduled(fixedDelay = 1800000, initialDelay = 5000)
     public int autoCompleteExpiredBookings() {
         int updated = bookingRepository.markExpiredBookingsCompleted(LocalDate.now());
         if (updated > 0) {
@@ -288,7 +267,7 @@ public class BookingServiceImpl implements BookingService {
         return updated;
     }
 
-    private List<BookingResponseDTO> mapListWithInvoices(List<Booking> bookings) {
+    private List<BookingResponse> mapListWithInvoices(List<Booking> bookings) {
         if (bookings.isEmpty()) {
             return List.of();
         }
@@ -306,9 +285,9 @@ public class BookingServiceImpl implements BookingService {
                 .toList();
     }
 
-    private BookingResponseDTO mapToDTO(Booking booking, Invoice invoice) {
+    private BookingResponse mapToDTO(Booking booking, Invoice invoice) {
         Room room = booking.getRoom();
-        return BookingResponseDTO.builder()
+        return BookingResponse.builder()
                 .id(booking.getId())
                 .roomId(room != null ? room.getId() : null)
                 .roomName(room != null ? room.getName() : null)

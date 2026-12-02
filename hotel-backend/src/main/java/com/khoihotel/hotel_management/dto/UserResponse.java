@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class UserResponseDTO {
+public class UserResponse {
     private Long id;
     private String name;
     private String email;
@@ -18,8 +18,8 @@ public class UserResponseDTO {
     private String role;
     private Boolean active;
 
-    public static UserResponseDTO fromEntity(User user) {
-        return UserResponseDTO.builder()
+    public static UserResponse fromEntity(User user) {
+        return UserResponse.builder()
                 .id(user.getId())
                 .name(user.getName())
                 .email(user.getEmail())

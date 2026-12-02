@@ -13,7 +13,7 @@ import java.time.LocalDate;
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
-public class PaymentRequestDTO {
+public class PaymentRequest {
     private Long bookingId;
     private Long roomId;
     private Long userId;

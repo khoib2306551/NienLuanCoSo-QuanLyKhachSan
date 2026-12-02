@@ -7,13 +7,13 @@ import java.util.List;
 import java.util.Map;
 
 public interface UserService {
-    UserResponseDTO register(RegisterRequest request);
+    UserResponse register(RegisterRequest request);
     Map<String, Object> login(LoginRequest request);
-    List<UserResponseDTO> getAllUsers();
-    UserResponseDTO createUserByAdmin(UserAdminRequestDTO request);
-    UserResponseDTO updateUserByAdmin(Long id, UserAdminRequestDTO request);
-    UserResponseDTO toggleUserLock(Long id, User currentAdmin);
-    UserResponseDTO updateMyProfile(User currentUser, String name, String phone);
+    List<UserResponse> getAllUsers();
+    UserResponse createUserByAdmin(UserAdminRequest request);
+    UserResponse updateUserByAdmin(Long id, UserAdminRequest request);
+    UserResponse toggleUserLock(Long id, User currentAdmin);
+    UserResponse updateMyProfile(User currentUser, String name, String phone);
     void deleteUserByAdmin(Long id, User currentAdmin);
     void changePassword(ChangePasswordRequest request, User currentUser);
 }

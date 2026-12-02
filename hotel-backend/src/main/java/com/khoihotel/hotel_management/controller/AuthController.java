@@ -3,8 +3,8 @@ package com.khoihotel.hotel_management.controller;
 import com.khoihotel.hotel_management.dto.ChangePasswordRequest;
 import com.khoihotel.hotel_management.dto.LoginRequest;
 import com.khoihotel.hotel_management.dto.RegisterRequest;
-import com.khoihotel.hotel_management.dto.UserAdminRequestDTO;
-import com.khoihotel.hotel_management.dto.UserResponseDTO;
+import com.khoihotel.hotel_management.dto.UserAdminRequest;
+import com.khoihotel.hotel_management.dto.UserResponse;
 import com.khoihotel.hotel_management.model.User;
 import com.khoihotel.hotel_management.service.UserService;
 import jakarta.validation.Valid;
@@ -26,7 +26,7 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity< Map<String, Object> > register(@Valid @RequestBody RegisterRequest request) {
-        UserResponseDTO registered = userService.register(request);
+        UserResponse registered = userService.register(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
                 "message", "Đăng ký thành công!",
                 "email", registered.getEmail(),
@@ -40,19 +40,19 @@ public class AuthController {
     }
 
     @GetMapping("/users")
-    public ResponseEntity<List<UserResponseDTO>> getAllUsers() {
+    public ResponseEntity<List<UserResponse>> getAllUsers() {
         return ResponseEntity.ok(userService.getAllUsers());
     }
 
     @PostMapping("/users")
-    public ResponseEntity<UserResponseDTO> createUser(@Valid @RequestBody UserAdminRequestDTO request) {
+    public ResponseEntity<UserResponse> createUser(@Valid @RequestBody UserAdminRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(userService.createUserByAdmin(request));
     }
 
     @PutMapping("/users/{id}")
-    public ResponseEntity<UserResponseDTO> updateUser(
+    public ResponseEntity<UserResponse> updateUser(
             @PathVariable Long id,
-            @Valid @RequestBody UserAdminRequestDTO request
+            @Valid @RequestBody UserAdminRequest request
     ) {
         return ResponseEntity.ok(userService.updateUserByAdmin(id, request));
     }
@@ -85,11 +85,11 @@ public class AuthController {
 
     @GetMapping("/me")
     public ResponseEntity<Object> getCurrentUser(@AuthenticationPrincipal User currentUser) {
-        return ResponseEntity.ok(UserResponseDTO.fromEntity(currentUser));
+        return ResponseEntity.ok(UserResponse.fromEntity(currentUser));
     }
 
     @PutMapping("/me")
-    public ResponseEntity<UserResponseDTO> updateMyProfile(
+    public ResponseEntity<UserResponse> updateMyProfile(
             @AuthenticationPrincipal User currentUser,
             @RequestBody Map<String, String> body
     ) {

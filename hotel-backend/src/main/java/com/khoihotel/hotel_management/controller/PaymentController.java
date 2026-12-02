@@ -1,7 +1,7 @@
 package com.khoihotel.hotel_management.controller;
 
-import com.khoihotel.hotel_management.dto.InvoiceResponseDTO;
-import com.khoihotel.hotel_management.dto.PaymentRequestDTO;
+import com.khoihotel.hotel_management.dto.InvoiceResponse;
+import com.khoihotel.hotel_management.dto.PaymentRequest;
 import com.khoihotel.hotel_management.model.User;
 import com.khoihotel.hotel_management.service.PaymentService;
 import jakarta.validation.Valid;
@@ -18,15 +18,15 @@ public class PaymentController {
     private final PaymentService paymentService;
 
     @PostMapping("/process")
-    public ResponseEntity<InvoiceResponseDTO> processPayment(
-            @Valid @RequestBody PaymentRequestDTO request,
+    public ResponseEntity<InvoiceResponse> processPayment(
+            @Valid @RequestBody PaymentRequest request,
             @AuthenticationPrincipal User currentUser
     ) {
         return ResponseEntity.ok(paymentService.processPayment(request, currentUser));
     }
 
     @GetMapping("/booking/{bookingId}")
-    public ResponseEntity<InvoiceResponseDTO> getInvoiceByBooking(
+    public ResponseEntity<InvoiceResponse> getInvoiceByBooking(
             @PathVariable Long bookingId,
             @AuthenticationPrincipal User currentUser
     ) {

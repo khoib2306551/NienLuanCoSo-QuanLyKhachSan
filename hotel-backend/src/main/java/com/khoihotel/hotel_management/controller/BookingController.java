@@ -1,8 +1,8 @@
 package com.khoihotel.hotel_management.controller;
 
-import com.khoihotel.hotel_management.dto.BookingRequestDTO;
-import com.khoihotel.hotel_management.dto.BookingResponseDTO;
-import com.khoihotel.hotel_management.dto.BookingStatusUpdateDTO;
+import com.khoihotel.hotel_management.dto.BookingRequest;
+import com.khoihotel.hotel_management.dto.BookingResponse;
+import com.khoihotel.hotel_management.dto.BookingStatusUpdate;
 import com.khoihotel.hotel_management.model.User;
 import com.khoihotel.hotel_management.service.BookingService;
 import com.khoihotel.hotel_management.service.SseService;
@@ -32,13 +32,13 @@ public class BookingController {
     }
 
     @GetMapping
-    public ResponseEntity<List<BookingResponseDTO>> getAllBookings() {
+    public ResponseEntity<List<BookingResponse>> getAllBookings() {
         return ResponseEntity.ok(bookingService.getAllBookings());
     }
 
     @PostMapping
-    public ResponseEntity<BookingResponseDTO> createBooking(
-            @Valid @RequestBody BookingRequestDTO request,
+    public ResponseEntity<BookingResponse> createBooking(
+            @Valid @RequestBody BookingRequest request,
             @AuthenticationPrincipal User currentUser
     ) {
         return ResponseEntity.status(HttpStatus.CREATED)
@@ -46,7 +46,7 @@ public class BookingController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<BookingResponseDTO> getBookingById(
+    public ResponseEntity<BookingResponse> getBookingById(
             @PathVariable Long id,
             @AuthenticationPrincipal User currentUser
     ) {
@@ -54,7 +54,7 @@ public class BookingController {
     }
 
     @GetMapping("/user/{userId}")
-    public ResponseEntity<List<BookingResponseDTO>> getBookingsByUser(
+    public ResponseEntity<List<BookingResponse>> getBookingsByUser(
             @PathVariable Long userId,
             @AuthenticationPrincipal User currentUser
     ) {
@@ -62,7 +62,7 @@ public class BookingController {
     }
 
     @PutMapping("/{id}/cancel")
-    public ResponseEntity<BookingResponseDTO> cancelBooking(
+    public ResponseEntity<BookingResponse> cancelBooking(
             @PathVariable Long id,
             @AuthenticationPrincipal User currentUser
     ) {
@@ -70,15 +70,15 @@ public class BookingController {
     }
 
     @PutMapping("/{id}/status")
-    public ResponseEntity<BookingResponseDTO> updateBookingStatus(
+    public ResponseEntity<BookingResponse> updateBookingStatus(
             @PathVariable Long id,
-            @Valid @RequestBody BookingStatusUpdateDTO request
+            @Valid @RequestBody BookingStatusUpdate request
     ) {
         return ResponseEntity.ok(bookingService.updateBookingStatus(id, request.getStatus()));
     }
 
     @PutMapping("/{id}/pay")
-    public ResponseEntity<BookingResponseDTO> markAsPaid(@PathVariable Long id) {
+    public ResponseEntity<BookingResponse> markAsPaid(@PathVariable Long id) {
         return ResponseEntity.ok(bookingService.markAsPaid(id));
     }
 

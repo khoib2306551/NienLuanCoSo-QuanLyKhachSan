@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class UserAdminRequestDTO {
+public class UserAdminRequest {
 
     @NotBlank(message = "Họ và tên không được để trống.")
     @Size(min = 2, max = 100, message = "Họ và tên phải từ 2 đến 100 ký tự.")

@@ -1,7 +1,7 @@
 package com.khoihotel.hotel_management.controller;
 
-import com.khoihotel.hotel_management.dto.RoomRequestDTO;
-import com.khoihotel.hotel_management.dto.RoomResponseDTO;
+import com.khoihotel.hotel_management.dto.RoomRequest;
+import com.khoihotel.hotel_management.dto.RoomResponse;
 import com.khoihotel.hotel_management.service.RoomService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -22,7 +22,7 @@ public class RoomController {
     private final RoomService roomService;
 
     @GetMapping
-    public ResponseEntity<List<RoomResponseDTO>> getAllRooms() {
+    public ResponseEntity<List<RoomResponse>> getAllRooms() {
         return ResponseEntity.ok(roomService.getAllRooms());
     }
 
@@ -35,12 +35,12 @@ public class RoomController {
     }
 
     @GetMapping("/city/{cityName}")
-    public ResponseEntity<List<RoomResponseDTO>> getRoomsByCity(@PathVariable String cityName) {
+    public ResponseEntity<List<RoomResponse>> getRoomsByCity(@PathVariable String cityName) {
         return ResponseEntity.ok(roomService.getRoomsByCity(cityName));
     }
 
     @GetMapping({"/search", "/filter"})
-    public ResponseEntity<List<RoomResponseDTO>> searchRooms(
+    public ResponseEntity<List<RoomResponse>> searchRooms(
             @RequestParam(required = false) String city,
             @RequestParam(required = false) String keyword,
             @RequestParam(required = false) String type,
@@ -50,19 +50,19 @@ public class RoomController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<RoomResponseDTO> getRoomById(@PathVariable Long id) {
+    public ResponseEntity<RoomResponse> getRoomById(@PathVariable Long id) {
         return ResponseEntity.ok(roomService.getRoomById(id));
     }
 
     @PostMapping
-    public ResponseEntity<RoomResponseDTO> createRoom(@Valid @RequestBody RoomRequestDTO request) {
+    public ResponseEntity<RoomResponse> createRoom(@Valid @RequestBody RoomRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(roomService.createRoom(request));
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<RoomResponseDTO> updateRoom(
+    public ResponseEntity<RoomResponse> updateRoom(
             @PathVariable Long id,
-            @Valid @RequestBody RoomRequestDTO request
+            @Valid @RequestBody RoomRequest request
     ) {
         return ResponseEntity.ok(roomService.updateRoom(id, request));
     }

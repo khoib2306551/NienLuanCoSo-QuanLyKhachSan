@@ -1,6 +1,6 @@
 package com.khoihotel.hotel_management.service.impl;
 
-import com.khoihotel.hotel_management.dto.ChatMessageRequestDTO;
+import com.khoihotel.hotel_management.dto.ChatMessageRequest;
 import com.khoihotel.hotel_management.model.SupportChatMessage;
 import com.khoihotel.hotel_management.model.User;
 import com.khoihotel.hotel_management.repository.SupportChatMessageRepository;
@@ -51,7 +51,7 @@ public class ChatSupportServiceImpl implements ChatSupportService {
 
     @Override
     @Transactional
-    public Map<String, Object> sendMessage(ChatMessageRequestDTO request) {
+    public Map<String, Object> sendMessage(ChatMessageRequest request) {
         String sender = (request.getSender() != null && !request.getSender().isBlank())
                 ? request.getSender().trim().toUpperCase()
                 : "CUSTOMER";

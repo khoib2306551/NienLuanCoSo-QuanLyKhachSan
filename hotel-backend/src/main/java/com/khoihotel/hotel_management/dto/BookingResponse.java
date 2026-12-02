@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class BookingResponseDTO {
+public class BookingResponse {
     private Long id;
     private Long roomId;
     private String roomName;

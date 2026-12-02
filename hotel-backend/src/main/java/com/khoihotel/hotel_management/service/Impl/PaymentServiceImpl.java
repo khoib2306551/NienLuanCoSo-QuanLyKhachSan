@@ -1,7 +1,7 @@
 package com.khoihotel.hotel_management.service.impl;
 
-import com.khoihotel.hotel_management.dto.InvoiceResponseDTO;
-import com.khoihotel.hotel_management.dto.PaymentRequestDTO;
+import com.khoihotel.hotel_management.dto.InvoiceResponse;
+import com.khoihotel.hotel_management.dto.PaymentRequest;
 import com.khoihotel.hotel_management.exception.ApiException;
 import com.khoihotel.hotel_management.model.Booking;
 import com.khoihotel.hotel_management.model.BookingStatus;
@@ -39,7 +39,7 @@ public class PaymentServiceImpl implements PaymentService {
 
     @Override
     @Transactional
-    public InvoiceResponseDTO processPayment(PaymentRequestDTO request, User currentUser) {
+    public InvoiceResponse processPayment(PaymentRequest request, User currentUser) {
         if (currentUser == null) {
             throw ApiException.unauthorized("Bạn cần đăng nhập tài khoản trước khi đặt phòng và thanh toán!");
         }
@@ -145,16 +145,16 @@ public class PaymentServiceImpl implements PaymentService {
 
         Invoice savedInvoice = invoiceRepository.save(invoice);
         sseService.notifyBookingUpdateAfterCommit();
-        return InvoiceResponseDTO.fromEntity(savedInvoice);
+        return InvoiceResponse.fromEntity(savedInvoice);
     }
 
     @Override
     @Transactional(readOnly = true)
-    public InvoiceResponseDTO getInvoiceByBookingId(Long bookingId, User currentUser) {
+    public InvoiceResponse getInvoiceByBookingId(Long bookingId, User currentUser) {
         Invoice invoice = invoiceRepository.findByBookingId(bookingId)
                 .orElseThrow(() -> ApiException.notFound("Chưa có hóa đơn cho đơn đặt phòng #" + bookingId));
         assertOwnerOrAdmin(invoice.getBooking(), currentUser);
-        return InvoiceResponseDTO.fromEntity(invoice);
+        return InvoiceResponse.fromEntity(invoice);
     }
 
     private void assertOwnerOrAdmin(Booking booking, User currentUser) {

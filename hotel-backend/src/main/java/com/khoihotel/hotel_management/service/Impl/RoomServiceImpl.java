@@ -1,7 +1,7 @@
 package com.khoihotel.hotel_management.service.impl;
 
-import com.khoihotel.hotel_management.dto.RoomRequestDTO;
-import com.khoihotel.hotel_management.dto.RoomResponseDTO;
+import com.khoihotel.hotel_management.dto.RoomRequest;
+import com.khoihotel.hotel_management.dto.RoomResponse;
 import com.khoihotel.hotel_management.exception.ApiException;
 import com.khoihotel.hotel_management.model.BookingStatus;
 import com.khoihotel.hotel_management.model.Room;
@@ -32,45 +32,45 @@ public class RoomServiceImpl implements RoomService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<RoomResponseDTO> getAllRooms() {
+    public List<RoomResponse> getAllRooms() {
         return roomRepository.findAll(Sort.by(Sort.Direction.ASC, "id"))
                 .stream()
-                .map(RoomResponseDTO::fromEntity)
+                .map(RoomResponse::fromEntity)
                 .toList();
     }
 
     @Override
     @Transactional(readOnly = true)
-    public List<RoomResponseDTO> getRoomsByCity(String cityName) {
+    public List<RoomResponse> getRoomsByCity(String cityName) {
         if (cityName == null || cityName.isBlank()) {
             return getAllRooms();
         }
         String cleanCity = normalizeCity(cityName);
         return roomRepository.findByCityContainingIgnoreCase(cleanCity)
                 .stream()
-                .map(RoomResponseDTO::fromEntity)
+                .map(RoomResponse::fromEntity)
                 .toList();
     }
 
     @Override
     @Transactional(readOnly = true)
-    public List<RoomResponseDTO> searchRooms(String city, String keyword, String type, Double minRating) {
+    public List<RoomResponse> searchRooms(String city, String keyword, String type, Double minRating) {
         String cleanCity = (city != null && !city.isBlank()) ? normalizeCity(city) : null;
         String cleanKeyword = (keyword != null && !keyword.isBlank()) ? keyword.trim() : null;
         String cleanType = (type != null && !type.isBlank()) ? type.trim() : null;
 
         return roomRepository.searchRooms(cleanCity, cleanKeyword, cleanType, minRating)
                 .stream()
-                .map(RoomResponseDTO::fromEntity)
+                .map(RoomResponse::fromEntity)
                 .toList();
     }
 
     @Override
     @Transactional(readOnly = true)
-    public RoomResponseDTO getRoomById(Long id) {
+    public RoomResponse getRoomById(Long id) {
         Room room = roomRepository.findById(id)
                 .orElseThrow(() -> ApiException.notFound("Không tìm thấy phòng với mã ID: " + id));
-        return RoomResponseDTO.fromEntity(room);
+        return RoomResponse.fromEntity(room);
     }
 
     @Override
@@ -93,7 +93,7 @@ public class RoomServiceImpl implements RoomService {
 
     @Override
     @Transactional
-    public RoomResponseDTO createRoom(RoomRequestDTO request) {
+    public RoomResponse createRoom(RoomRequest request) {
         Room room = Room.builder()
                 .name(request.getName().trim())
                 .city(request.getCity().trim())
@@ -109,12 +109,12 @@ public class RoomServiceImpl implements RoomService {
 
         Room saved = roomRepository.save(room);
         sseService.notifyBookingUpdateAfterCommit();
-        return RoomResponseDTO.fromEntity(saved);
+        return RoomResponse.fromEntity(saved);
     }
 
     @Override
     @Transactional
-    public RoomResponseDTO updateRoom(Long id, RoomRequestDTO request) {
+    public RoomResponse updateRoom(Long id, RoomRequest request) {
         Room existing = roomRepository.findById(id)
                 .orElseThrow(() -> ApiException.notFound("Không tìm thấy phòng với mã ID: " + id));
 
@@ -131,7 +131,7 @@ public class RoomServiceImpl implements RoomService {
 
         Room updated = roomRepository.save(existing);
         sseService.notifyBookingUpdateAfterCommit();
-        return RoomResponseDTO.fromEntity(updated);
+        return RoomResponse.fromEntity(updated);
     }
 
     @Override

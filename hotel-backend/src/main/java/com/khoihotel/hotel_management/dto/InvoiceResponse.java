@@ -13,7 +13,7 @@ import java.time.LocalDateTime;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class InvoiceResponseDTO {
+public class InvoiceResponse {
     private Long id;
     private Long bookingId;
     private String transactionCode;
@@ -25,8 +25,8 @@ public class InvoiceResponseDTO {
     private String customerEmail;
     private LocalDateTime paymentDate;
 
-    public static InvoiceResponseDTO fromEntity(Invoice invoice) {
-        return InvoiceResponseDTO.builder()
+    public static InvoiceResponse fromEntity(Invoice invoice) {
+        return InvoiceResponse.builder()
                 .id(invoice.getId())
                 .bookingId(invoice.getBooking() != null ? invoice.getBooking().getId() : null)
                 .transactionCode(invoice.getTransactionCode())

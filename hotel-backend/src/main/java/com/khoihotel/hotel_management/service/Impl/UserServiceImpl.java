@@ -2,8 +2,8 @@ package com.khoihotel.hotel_management.service.impl;
 
 import com.khoihotel.hotel_management.dto.LoginRequest;
 import com.khoihotel.hotel_management.dto.RegisterRequest;
-import com.khoihotel.hotel_management.dto.UserAdminRequestDTO;
-import com.khoihotel.hotel_management.dto.UserResponseDTO;
+import com.khoihotel.hotel_management.dto.UserAdminRequest;
+import com.khoihotel.hotel_management.dto.UserResponse;
 import com.khoihotel.hotel_management.exception.ApiException;
 import com.khoihotel.hotel_management.model.Booking;
 import com.khoihotel.hotel_management.model.User;
@@ -15,7 +15,6 @@ import com.khoihotel.hotel_management.service.UserService;
 import com.khoihotel.hotel_management.dto.ChangePasswordRequest;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
-import org.apache.coyote.BadRequestException;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Sort;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -58,7 +57,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional
-    public UserResponseDTO register(RegisterRequest request) {
+    public UserResponse register(RegisterRequest request) {
         String email = request.getEmail().trim().toLowerCase();
         if (userRepository.existsByEmail(email)) {
             throw ApiException.conflict("Email đã được sử dụng!");
@@ -74,7 +73,7 @@ public class UserServiceImpl implements UserService {
 
         User saved = userRepository.save(user);
         sseService.notifyBookingUpdateAfterCommit();
-        return UserResponseDTO.fromEntity(saved);
+        return UserResponse.fromEntity(saved);
     }
 
     @Override
@@ -106,16 +105,16 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<UserResponseDTO> getAllUsers() {
+    public List<UserResponse> getAllUsers() {
         return userRepository.findAll(Sort.by(Sort.Direction.ASC, "id"))
                 .stream()
-                .map(UserResponseDTO::fromEntity)
+                .map(UserResponse::fromEntity)
                 .toList();
     }
 
     @Override
     @Transactional
-    public UserResponseDTO createUserByAdmin(UserAdminRequestDTO request) {
+    public UserResponse createUserByAdmin(UserAdminRequest request) {
         String email = request.getEmail().trim().toLowerCase();
         if (userRepository.existsByEmail(email)) {
             throw ApiException.conflict("Email này đã được sử dụng!");
@@ -134,12 +133,12 @@ public class UserServiceImpl implements UserService {
 
         User saved = userRepository.save(newUser);
         sseService.notifyBookingUpdateAfterCommit();
-        return UserResponseDTO.fromEntity(saved);
+        return UserResponse.fromEntity(saved);
     }
 
     @Override
     @Transactional
-    public UserResponseDTO updateUserByAdmin(Long id, UserAdminRequestDTO request) {
+    public UserResponse updateUserByAdmin(Long id, UserAdminRequest request) {
         User existing = userRepository.findById(id)
                 .orElseThrow(() -> ApiException.notFound("Không tìm thấy tài khoản #" + id));
 
@@ -172,7 +171,7 @@ public class UserServiceImpl implements UserService {
 
         User updated = userRepository.save(existing);
         sseService.notifyBookingUpdateAfterCommit();
-        return UserResponseDTO.fromEntity(updated);
+        return UserResponse.fromEntity(updated);
     }
 
     @Override
@@ -221,7 +220,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     @Transactional
-    public UserResponseDTO toggleUserLock(Long id, User currentAdmin) {
+    public UserResponse toggleUserLock(Long id, User currentAdmin) {
         User existing = userRepository.findById(id)
                 .orElseThrow(() -> ApiException.notFound("Không tìm thấy tài khoản #" + id));
 
@@ -238,12 +237,12 @@ public class UserServiceImpl implements UserService {
         existing.setActive(!currentlyActive);
         User updated = userRepository.save(existing);
         sseService.notifyBookingUpdateAfterCommit();
-        return UserResponseDTO.fromEntity(updated);
+        return UserResponse.fromEntity(updated);
     }
 
     @Override
     @Transactional
-    public UserResponseDTO updateMyProfile(User currentUser, String name, String phone) {
+    public UserResponse updateMyProfile(User currentUser, String name, String phone) {
         if (currentUser == null) {
             throw ApiException.unauthorized("Vui lòng đăng nhập lại.");
         }
@@ -254,6 +253,6 @@ public class UserServiceImpl implements UserService {
         if (phone != null) {
             user.setPhone(phone.trim());
         }
-        return UserResponseDTO.fromEntity(userRepository.save(user));
+        return UserResponse.fromEntity(userRepository.save(user));
     }
 }
